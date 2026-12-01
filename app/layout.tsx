@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { InquiryTracking } from "./components/InquiryTracking";
 import { sitePath } from "./sitePath";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lakebyronretrievers.com";
@@ -48,7 +49,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${googleAnalyticsId}');` }} />
       </head>
-      <body>{children}</body>
+      <body><InquiryTracking />{children}</body>
     </html>
   );
 }
