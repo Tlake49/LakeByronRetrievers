@@ -31,16 +31,9 @@ const testimonials = [
 ] as const;
 
 export function Testimonials() {
-  const trackRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const [selected, setSelected] = useState<(typeof testimonials)[number] | null>(null);
-
-  function scroll(direction: number) {
-    const track = trackRef.current;
-    if (!track) return;
-    track.scrollBy({ left: direction * (track.firstElementChild?.clientWidth ?? 360) + direction * 20, behavior: "smooth" });
-  }
 
   function openReview(review: (typeof testimonials)[number], trigger: HTMLButtonElement) {
     triggerRef.current = trigger;
@@ -56,31 +49,31 @@ export function Testimonials() {
   return (
     <section className="section testimonials-section" aria-labelledby="testimonials-heading">
       <div className="testimonials-heading">
-        <div>
-          <p className="kicker">From the field and home</p>
-          <h2 id="testimonials-heading">Good dogs. Happy owners.</h2>
-        </div>
-        <div className="testimonials-controls" aria-label="Scroll testimonials">
-          <button type="button" onClick={() => scroll(-1)} aria-label="Previous testimonial">←</button>
-          <button type="button" onClick={() => scroll(1)} aria-label="Next testimonial">→</button>
-        </div>
+        <p className="kicker">From the field and home</p>
+        <h2 id="testimonials-heading">Testimonials</h2>
       </div>
-      <div className="testimonials-track" ref={trackRef}>
-        {testimonials.map((review) => (
-          <article className="testimonial-card" key={review.dog}>
-            <div className="testimonial-photo">
-              <Image src={sitePath(review.image)} alt={review.alt} fill sizes="(max-width: 767px) 82vw, 310px" />
+      <div className="testimonials-viewport">
+        <div className="testimonials-track">
+          {[false, true].map((duplicate) => (
+            <div className="testimonials-group" key={duplicate ? "repeat" : "original"} aria-hidden={duplicate ? true : undefined}>
+              {testimonials.map((review) => (
+                <article className="testimonial-card" key={review.dog}>
+                  <div className="testimonial-photo">
+                    <Image src={sitePath(review.image)} alt={duplicate ? "" : review.alt} fill sizes="(max-width: 767px) 82vw, 310px" />
+                  </div>
+                  <div className="testimonial-content">
+                    <p className="testimonial-dog">Meet {review.dog}</p>
+                    <blockquote>“{review.preview}”</blockquote>
+                    <div className="testimonial-card-bottom">
+                      <span>— {review.name}</span>
+                      <button type="button" tabIndex={duplicate ? -1 : undefined} onClick={(event) => openReview(review, event.currentTarget)} aria-label={`Read ${review.name}'s full review about ${review.dog}`}>Read full review ↗</button>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-            <div className="testimonial-content">
-              <p className="testimonial-dog">Meet {review.dog}</p>
-              <blockquote>“{review.preview}”</blockquote>
-              <div className="testimonial-card-bottom">
-                <span>— {review.name}</span>
-                <button type="button" onClick={(event) => openReview(review, event.currentTarget)} aria-label={`Read ${review.name}'s full review about ${review.dog}`}>Read full review ↗</button>
-              </div>
-            </div>
-          </article>
-        ))}
+          ))}
+        </div>
       </div>
       <dialog className="testimonial-dialog" ref={dialogRef}>
         {selected && (

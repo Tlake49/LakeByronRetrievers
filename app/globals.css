@@ -61,14 +61,15 @@ h3 { margin: 0; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans
 .program-card:focus-visible { outline: 5px solid var(--orange); outline-offset: 4px; }
 .testimonials-section { overflow: hidden; background: var(--orange); color: var(--ink); border-block: 3px solid var(--ink); }
 .testimonials-section .kicker { color: var(--ink); }
-.testimonials-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 42px; }
+.testimonials-heading { margin-bottom: 42px; }
 .testimonials-heading h2 { max-width: 850px; }
-.testimonials-controls { display: flex; gap: 10px; flex: none; }
-.testimonials-controls button { width: 48px; height: 48px; border: 2px solid var(--ink); border-radius: 50%; background: var(--ink); color: white; font-size: 1.4rem; cursor: pointer; transition: transform .18s ease; }
-.testimonials-controls button:hover { transform: translateY(-3px); }
-.testimonials-controls button:focus-visible, .testimonial-card button:focus-visible, .testimonial-close:focus-visible { outline: 3px solid white; outline-offset: 3px; }
-.testimonials-track { display: flex; gap: 20px; overflow-x: auto; padding: 0 0 18px; scroll-snap-type: x mandatory; scrollbar-color: var(--ink) transparent; }
-.testimonial-card { display: grid; grid-template-columns: minmax(180px, 38%) minmax(0, 1fr); flex: 0 0 min(690px, 82vw); min-height: 360px; overflow: hidden; border: 3px solid var(--ink); background: var(--cream); scroll-snap-align: start; }
+.testimonial-card button:focus-visible, .testimonial-close:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.testimonials-viewport { overflow: hidden; }
+.testimonials-track { display: flex; width: max-content; animation: testimonials-scroll 38s linear infinite; }
+.testimonials-viewport:hover .testimonials-track, .testimonials-viewport:focus-within .testimonials-track, .testimonials-section:has(.testimonial-dialog[open]) .testimonials-track { animation-play-state: paused; }
+.testimonials-group { display: flex; flex: none; gap: 20px; padding-right: 20px; }
+.testimonial-card { display: grid; grid-template-columns: minmax(180px, 38%) minmax(0, 1fr); flex: 0 0 min(690px, 82vw); width: min(690px, 82vw); min-height: 360px; overflow: hidden; border: 3px solid var(--ink); background: var(--cream); }
+@keyframes testimonials-scroll { to { transform: translateX(-50%); } }
 .testimonial-photo, .testimonial-dialog-photo { position: relative; min-height: 100%; overflow: hidden; background: var(--ink); }
 .testimonial-photo img, .testimonial-dialog-photo img { object-fit: cover; }
 .testimonial-photo img { object-position: center; }
@@ -77,7 +78,7 @@ h3 { margin: 0; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans
 .testimonial-content blockquote { margin: 0; font-family: Georgia, serif; font-size: clamp(1.05rem, 1.45vw, 1.25rem); line-height: 1.55; }
 .testimonial-card-bottom { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 22px; font-weight: 900; }
 .testimonial-card-bottom button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.testimonial-dialog { width: min(1020px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 3px solid var(--ink); background: var(--cream); color: var(--ink); overflow: auto; }
+.testimonial-dialog { position: fixed; top: 50%; left: 50%; width: min(1020px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: 0; padding: 0; border: 3px solid var(--ink); background: var(--cream); color: var(--ink); overflow: auto; transform: translate(-50%, -50%); }
 .testimonial-dialog::backdrop { background: rgba(8,7,6,.75); }
 .testimonial-dialog-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); min-height: 520px; position: relative; }
 .testimonial-dialog-copy { padding: clamp(28px, 5vw, 62px); }
@@ -329,8 +330,7 @@ body.inquiry-open { overflow: hidden; }
   .program-card { min-height: 280px; border-right: 0; border-bottom: 2px solid var(--ink); cursor: pointer; }
   .program-card h3 { font-size: clamp(1.8rem, 9vw, 2.7rem); white-space: normal; }
   .program-card:last-child { border-bottom: 0; }
-  .testimonials-heading { align-items: start; flex-direction: column; }
-  .testimonial-card { grid-template-columns: 1fr; flex-basis: min(340px, 85vw); }
+  .testimonial-card { grid-template-columns: 1fr; flex-basis: min(340px, 85vw); width: min(340px, 85vw); }
   .testimonial-photo { min-height: 220px; }
   .testimonial-content { min-height: 300px; }
   .testimonial-dialog { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
@@ -396,7 +396,7 @@ body.inquiry-open { overflow: hidden; }
   .prompt-grid { grid-template-columns: 1fr; }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .site-header, .facility-photo img, [data-reveal] { transition: none !important; } .motion-ready [data-reveal], .hero-title { opacity: 1; transform: none; animation: none; } .facility-ticker-track { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .site-header, .facility-photo img, [data-reveal] { transition: none !important; } .motion-ready [data-reveal], .hero-title { opacity: 1; transform: none; animation: none; } .facility-ticker-track, .testimonials-track { animation: none; } .testimonials-viewport { overflow-x: auto; } }
 
 /* Brooks × Pete: a field-note-style story, with motion that yields to reduced-motion settings. */
 .litter-hero { min-height: min(850px, calc(100svh - 94px)); position: relative; display: flex; align-items: end; isolation: isolate; overflow: hidden; background: #4b4a37; color: white; }
