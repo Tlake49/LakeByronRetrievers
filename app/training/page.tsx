@@ -2,8 +2,16 @@ import { PageHero, SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 export const metadata = {
   title: "Labrador Puppy & Gun Dog Training in South Dakota",
-  description: "Explore Labrador puppy raising from eight weeks, Puppy Head Start, gun dog and advanced hunting dog training, plus boarding near Huron, South Dakota.",
+  description: "Explore Labrador puppy raising, gun dog and advanced retriever training at Lake Byron near Huron, South Dakota. Ask about programs from Sioux Falls, Mitchell or Pierre.",
   alternates: { canonical: "/training/" },
+  openGraph: {
+    type: "website",
+    title: "Labrador Puppy & Gun Dog Training in South Dakota",
+    description: "Explore puppy raising, gun dog and advanced retriever training at Lake Byron near Huron, South Dakota.",
+    url: "/training/",
+    images: ["/og.png"],
+  },
+  twitter: { title: "Labrador Puppy & Gun Dog Training in South Dakota", description: "Explore puppy raising, gun dog and advanced retriever training at Lake Byron near Huron, South Dakota.", images: ["/og.png"] },
 };
 export const dynamic = "force-static";
 
@@ -50,7 +58,7 @@ export default function TrainingPage() {
   return (
     <main>
       <SiteHeader />
-      <PageHero eyebrow="Four ways to start" title="Training programs" copy="Straightforward programs, honest expectations and real field work—built around your dog’s age, experience and job." image="/images/training-bird.jpg" imageAlt="Retriever accepting a pheasant during field training" />
+      <PageHero eyebrow="Four ways to start" title="Training programs" copy="Labrador and hunting dog training at Lake Byron near Huron, South Dakota—built around your dog’s age, experience and the upland or waterfowl work you want to do." image="/images/training-bird.jpg" imageAlt="Retriever accepting a pheasant during field training" />
       <section className="section puppy-raising">
         <div>
           <p className="kicker">Starting from eight weeks</p>
@@ -79,6 +87,15 @@ export default function TrainingPage() {
             </ul>
           </article>
         ))}
+      </section>
+      <section className="section training-region">
+        <div>
+          <p className="kicker">Training at Lake Byron</p>
+          <h2>Built for South Dakota hunters.</h2>
+        </div>
+        <div className="story-copy">
+          <p>Our training grounds are at Lake Byron near Huron. If you live in Sioux Falls, Mitchell, Brookings, Pierre or elsewhere in the region, tell Jackson how you hunt and what work your dog has already done. He can help you choose a program and discuss timing before you make the trip.</p>
+        </div>
       </section>
       <section className="section gun-dogs-sale">
         <div>

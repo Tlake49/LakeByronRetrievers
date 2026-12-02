@@ -6,6 +6,14 @@ export const metadata = {
   title: "Legacy Labrador Retriever Sires & Breeding Inquiries",
   description: "Explore Labrador retriever legacy sire pedigrees, field records and health details. Contact Lake Byron Retrievers to discuss frozen-semen availability and breeding fit.",
   alternates: { canonical: "/legacy-sires/" },
+  openGraph: {
+    type: "website",
+    title: "Legacy Labrador Sires | Lake Byron Retrievers",
+    description: "Explore legacy sire pedigrees, field records and health details, and ask about breeding fit.",
+    url: "/legacy-sires/",
+    images: ["/og.png"],
+  },
+  twitter: { title: "Legacy Labrador Sires | Lake Byron Retrievers", description: "Explore legacy sire pedigrees, field records and health details, and ask about breeding fit.", images: ["/og.png"] },
 };
 export const dynamic = "force-static";
 

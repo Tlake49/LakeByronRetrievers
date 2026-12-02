@@ -59,6 +59,13 @@ h3 { margin: 0; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans
 .program-card:hover { background: var(--orange); }
 .program-card:hover .card-no { color: white; }
 .program-card:focus-visible { outline: 5px solid var(--orange); outline-offset: 4px; }
+.service-area-section, .training-region { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(45px, 8vw, 120px); align-items: end; }
+.service-area-section { background: var(--cream); border-top: 3px solid var(--ink); }
+.training-region { background: var(--cream); border-block: 3px solid var(--ink); }
+.service-area-section h2, .training-region h2 { max-width: 760px; font-size: clamp(3rem, 5.5vw, 6rem); }
+.service-area-section .story-copy, .training-region .story-copy { max-width: 650px; font-family: Georgia, serif; font-size: 1.06rem; line-height: 1.75; }
+.service-area-section .story-copy p:first-child, .training-region .story-copy p:first-child { margin-top: 0; }
+.service-area-section .text-link { display: inline-block; margin-top: 12px; font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif; }
 .feature-story { display: grid; grid-template-columns: 1.25fr .75fr; min-height: 780px; background: var(--ink); color: white; }
 .feature-image-wrap { position: relative; min-height: 600px; overflow: hidden; }
 .feature-image { background-position: left center; filter: saturate(.72) contrast(1.08); }
@@ -290,7 +297,7 @@ body.inquiry-open { overflow: hidden; }
   .hero-stamp { width: 100px; right: 18px; bottom: 18px; }
   .hero-stamp strong { font-size: 2.2rem; }
   .facility-ticker span { padding-block: 19px; font-size: .78rem; }
-  .section-heading, .feature-story, .lodge-band, .split-cta, .site-footer, .about-jackson, .contact-layout, .faq, .puppy-raising, .gun-dogs-sale, .program-email-notes { grid-template-columns: 1fr; }
+  .section-heading, .feature-story, .lodge-band, .split-cta, .site-footer, .about-jackson, .contact-layout, .faq, .puppy-raising, .gun-dogs-sale, .program-email-notes, .service-area-section, .training-region { grid-template-columns: 1fr; }
   .section-heading { gap: 24px; margin-bottom: 42px; }
   .program-grid { grid-template-columns: 1fr; }
   .program-card { min-height: 280px; border-right: 0; border-bottom: 2px solid var(--ink); cursor: pointer; }

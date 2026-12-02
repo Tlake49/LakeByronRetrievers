@@ -6,6 +6,14 @@ export const metadata = {
   title: "About Our Retriever Trainer & South Dakota Facility",
   description: "Meet hunting guide and retriever trainer Jackson Lake. See the kennels, water and open training grounds near Lake Byron and Huron, South Dakota.",
   alternates: { canonical: "/about/" },
+  openGraph: {
+    type: "website",
+    title: "Meet Jackson Lake & Tour the Training Grounds | Lake Byron Retrievers",
+    description: "See Jackson's retriever-training approach, kennel facilities and field grounds at Lake Byron near Huron, South Dakota.",
+    url: "/about/",
+    images: ["/og.png"],
+  },
+  twitter: { title: "Meet Jackson Lake & Tour the Training Grounds | Lake Byron Retrievers", description: "See Jackson's retriever-training approach, kennel facilities and field grounds at Lake Byron near Huron, South Dakota.", images: ["/og.png"] },
 };
 export const dynamic = "force-static";
 
@@ -44,7 +52,7 @@ export default function AboutPage() {
         <div className="story-copy">
           <p className="drop-cap">Jackson began training dogs at age 21 and has built his work around the hunting and retriever dogs he cares about most.</p>
           <p>As a hunting guide and dog trainer at Lake’s Lodge, he sees firsthand what separates a dog that knows drills from a dog that understands the field. That experience informs a patient, honest program grounded in clear standards and realistic expectations.</p>
-          <p>Lake Byron Retrievers is a natural sister business to Lake’s Lodge & Hunting Preserve—connected by family, place and a shared belief that a good hunt begins long before opening day.</p>
+          <p>Lake Byron Retrievers is a natural sister business to Lake’s Lodge & Hunting Preserve—connected by family, place and a shared belief that a good hunt begins long before opening day. Jackson trains dogs at Lake Byron near Huron; owners from other South Dakota communities can get in touch to discuss training goals and timing.</p>
           <a className="button button-dark lodge-explore" href="https://www.lakeslodgesd.com" target="_blank" rel="noreferrer">Explore Lake’s Lodge <span aria-hidden="true">→</span></a>
         </div>
       </section>

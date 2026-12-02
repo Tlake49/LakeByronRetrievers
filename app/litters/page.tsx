@@ -6,6 +6,14 @@ export const metadata = {
   title: "Upcoming Labrador Litter: Brooks × Pete",
   description: "Meet the planned Brooks × Pete Labrador retriever litter at Lake Byron Retrievers in South Dakota. Explore the parents, health information and pedigrees, then inquire by phone or email.",
   alternates: { canonical: "/litters/" },
+  openGraph: {
+    type: "website",
+    title: "Brooks × Pete Labrador Litter | Lake Byron Retrievers",
+    description: "Meet the planned Brooks × Pete pairing, review their pedigrees and health information, and ask about the litter.",
+    url: "/litters/",
+    images: ["/og.png"],
+  },
+  twitter: { title: "Brooks × Pete Labrador Litter | Lake Byron Retrievers", description: "Meet the planned Brooks × Pete pairing, review their pedigrees and health information, and ask about the litter.", images: ["/og.png"] },
 };
 export const dynamic = "force-static";
 

@@ -4,8 +4,16 @@ import { sitePath } from "./sitePath";
 
 export const metadata = {
   title: "Hunting Dog & Labrador Retriever Training in South Dakota",
-  description: "Labrador retriever and hunting dog training near Huron, South Dakota. Explore puppy raising, gun dog programs, boarding and legacy sire breeding inquiries.",
-  alternates: { canonical: "/" },
+  description: "Labrador retriever and hunting dog training at Lake Byron near Huron, South Dakota. Explore puppy raising, gun dog programs, advanced training and boarding.",
+  alternates: { canonical: "https://lakebyronretrievers.com/" },
+  openGraph: {
+    type: "website",
+    title: "Hunting Dog Training in South Dakota | Lake Byron Retrievers",
+    description: "Puppy raising, gun dog training and boarding at Lake Byron near Huron, South Dakota.",
+    url: "https://lakebyronretrievers.com/",
+    images: ["/og.png"],
+  },
+  twitter: { title: "Hunting Dog Training in South Dakota | Lake Byron Retrievers", description: "Puppy raising, gun dog training and boarding at Lake Byron near Huron, South Dakota.", images: ["/og.png"] },
 };
 export const dynamic = "force-static";
 
@@ -30,7 +38,7 @@ export default function Home() {
           <div className="hero-copy-grid">
             <h1 className="hero-title">Raised, Trained,<br />and Ready for the Hunt.</h1>
             <div className="hero-support reveal-delay-3" data-reveal>
-              <p className="lede">Practical, purpose-driven retriever training by hunting guide and dog trainer Jackson Lake.</p>
+              <p className="lede">Purpose-driven Labrador retriever and hunting dog training at Lake Byron near Huron, South Dakota, led by hunting guide Jackson Lake.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href={sitePath("/training/")}>View training programs</a>
                 <a className="button button-ghost" href="tel:+16052210649">Call Jackson</a>
@@ -64,6 +72,18 @@ export default function Home() {
               <span className="program-card-cta">See program details <span aria-hidden="true">→</span></span>
             </a>
           ))}
+        </div>
+      </section>
+
+      <section className="section service-area-section">
+        <div>
+          <p className="kicker">South Dakota retriever training</p>
+          <h2>One training ground. South Dakota hunting dogs.</h2>
+        </div>
+        <div className="story-copy">
+          <p>Training happens at Lake Byron near Huron, where Jackson works with dogs on open ground and water suited to real hunting scenarios. Owners looking for Labrador or gun dog training from Sioux Falls, Mitchell, Brookings, Pierre and other South Dakota communities can contact him to discuss the right program and timing.</p>
+          <p>Whether your goal is a confident young puppy, a reliable upland partner or a steadier waterfowl retriever, the work is shaped around your dog and how you hunt.</p>
+          <a className="text-link" href={sitePath("/training/")}>Explore training programs <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
