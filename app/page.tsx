@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
+import { Testimonials } from "./components/Testimonials";
 import { sitePath } from "./sitePath";
 
 export const metadata = {
@@ -74,6 +75,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="feature-story">
         <div className="feature-image-wrap">
