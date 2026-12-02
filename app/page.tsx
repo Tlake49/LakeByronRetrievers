@@ -75,18 +75,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section service-area-section">
-        <div>
-          <p className="kicker">South Dakota retriever training</p>
-          <h2>One training ground. South Dakota hunting dogs.</h2>
-        </div>
-        <div className="story-copy">
-          <p>Training happens at Lake Byron near Huron, where Jackson works with dogs on open ground and water suited to real hunting scenarios. Owners looking for Labrador or gun dog training from Sioux Falls, Mitchell, Brookings, Pierre and other South Dakota communities can contact him to discuss the right program and timing.</p>
-          <p>Whether your goal is a confident young puppy, a reliable upland partner or a steadier waterfowl retriever, the work is shaped around your dog and how you hunt.</p>
-          <a className="text-link" href={sitePath("/training/")}>Explore training programs <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
       <section className="feature-story">
         <div className="feature-image-wrap">
           <div className="feature-image" role="img" aria-label="Open water and prairie training grounds near Lake Byron" style={{ backgroundImage: `url("${sitePath("/images/facility/water-grounds.jpg")}")` }} />
@@ -104,6 +92,18 @@ export default function Home() {
             <li>Elevated, easy-to-sanitize Kuranda beds</li>
           </ul>
           <a className="text-link" href={sitePath("/about/")}>Tour the facility <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section className="section service-area-section">
+        <div>
+          <p className="kicker">South Dakota retriever training</p>
+          <h2>One training ground. South Dakota hunting dogs.</h2>
+        </div>
+        <div className="story-copy">
+          <p>Training happens at Lake Byron near Huron, where Jackson works with dogs on open ground and water suited to real hunting scenarios. Owners looking for Labrador or gun dog training from Sioux Falls, Mitchell, Brookings, Pierre and other South Dakota communities can contact him to discuss the right program and timing.</p>
+          <p>Whether your goal is a confident young puppy, a reliable upland partner or a steadier waterfowl retriever, the work is shaped around your dog and how you hunt.</p>
+          <a className="text-link" href={sitePath("/training/")}>Explore training programs <span aria-hidden="true">→</span></a>
         </div>
       </section>
 

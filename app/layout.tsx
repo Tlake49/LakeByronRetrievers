@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title: { default: "Lake Byron Retrievers", template: "%s | Lake Byron Retrievers" },
   description: "Retriever training, gun dog development, and boarding near Lake Byron and Huron, South Dakota.",
   keywords: ["Labrador retriever training", "hunting dog training", "gun dog training", "bird dog training", "South Dakota", "Lake Byron", "Huron SD"],
-  icons: { icon: sitePath("/images/lbr-logo.png") },
+  icons: { icon: sitePath("/favicon.png"), apple: sitePath("/favicon.png") },
   openGraph: {
     type: "website",
     title: "Lake Byron Retrievers",
