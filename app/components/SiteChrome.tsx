@@ -8,6 +8,7 @@ export function SiteHeader() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
+  const dogsMenu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     function handleScroll() {
@@ -18,6 +19,7 @@ export function SiteHeader() {
       else if (moved > 7) {
         setHidden(true);
         setMenuOpen(false);
+        if (dogsMenu.current) dogsMenu.current.open = false;
       }
       else if (moved < -7) setHidden(false);
 
@@ -26,6 +28,21 @@ export function SiteHeader() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    function closeDogsMenu(event: PointerEvent) {
+      if (event.target instanceof Node && !dogsMenu.current?.contains(event.target) && dogsMenu.current) dogsMenu.current.open = false;
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && dogsMenu.current) dogsMenu.current.open = false;
+    }
+    document.addEventListener("pointerdown", closeDogsMenu);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeDogsMenu);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
   }, []);
 
   useEffect(() => {
@@ -65,8 +82,15 @@ export function SiteHeader() {
         <a href={sitePath("/")} onClick={() => setMenuOpen(false)}>Home</a>
         <a href={sitePath("/training/")} onClick={() => setMenuOpen(false)}>Training</a>
         <a href={sitePath("/about/")} onClick={() => setMenuOpen(false)}>About & Facility</a>
-        <a href={sitePath("/legacy-sires/")} onClick={() => setMenuOpen(false)}>Legacy Sires</a>
-        <a href={sitePath("/litters/")} onClick={() => setMenuOpen(false)}>Litters</a>
+        <details className="nav-dropdown" ref={dogsMenu}>
+          <summary>Dogs <span aria-hidden="true">▾</span></summary>
+          <div className="nav-dropdown-menu">
+            <a href={sitePath("/legacy-sires/")} onClick={() => { setMenuOpen(false); if (dogsMenu.current) dogsMenu.current.open = false; }}>Legacy Sires</a>
+            <a href={sitePath("/sires/")} onClick={() => { setMenuOpen(false); if (dogsMenu.current) dogsMenu.current.open = false; }}>Sires</a>
+            <a href={sitePath("/dams/")} onClick={() => { setMenuOpen(false); if (dogsMenu.current) dogsMenu.current.open = false; }}>Dams</a>
+            <a href={sitePath("/litters/")} onClick={() => { setMenuOpen(false); if (dogsMenu.current) dogsMenu.current.open = false; }}>Litters</a>
+          </div>
+        </details>
         <a href={sitePath("/contact/")} onClick={() => setMenuOpen(false)}>Contact</a>
         <a href={sitePath("/merch/")} onClick={() => setMenuOpen(false)}>Merch</a>
       </nav>

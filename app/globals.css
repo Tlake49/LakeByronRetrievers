@@ -9,9 +9,19 @@ main { padding-top: 94px; }
 .site-header { height: 94px; padding: 0 clamp(22px, 5vw, 74px); display: flex; align-items: center; justify-content: space-between; background: #080706; border-bottom: 5px solid var(--orange); position: fixed; inset: 0 0 auto; z-index: 100; transform: translateY(0); box-shadow: 0 7px 22px rgba(8,7,6,.2); transition: transform .28s ease, box-shadow .28s ease; }
 .site-header-hidden { transform: translateY(-110%); box-shadow: none; }
 .brand img { width: 205px; height: auto; display: block; }
-nav { display: flex; gap: clamp(18px, 3vw, 44px); }
+nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
 nav a { color: white; text-decoration: none; font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 900; }
 nav a:hover, nav a:focus-visible { color: var(--orange); }
+.nav-dropdown { position: relative; }
+.nav-dropdown > summary { display: flex; align-items: center; gap: 7px; color: white; font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 900; cursor: pointer; list-style: none; }
+.nav-dropdown > summary::-webkit-details-marker { display: none; }
+.nav-dropdown > summary:hover, .nav-dropdown > summary:focus-visible, .nav-dropdown[open] > summary { color: var(--orange); }
+.nav-dropdown > summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; }
+.nav-dropdown > summary span { transition: transform .2s ease; }
+.nav-dropdown[open] > summary span { transform: rotate(180deg); }
+.nav-dropdown-menu { position: absolute; top: calc(100% + 25px); left: -18px; width: 188px; display: grid; border: 2px solid var(--orange); background: #080706; box-shadow: 8px 8px 0 rgba(8,7,6,.24); }
+.nav-dropdown-menu a { padding: 13px 16px; border-bottom: 1px solid #514a43; white-space: nowrap; }
+.nav-dropdown-menu a:last-child { border-bottom: 0; }
 .menu-toggle { display: none; }
 .hero { min-height: calc(100vh - 94px); position: relative; display: grid; align-items: end; overflow: hidden; background: #332f1f; }
 .hero-image, .page-hero-image, .feature-image { position: absolute; inset: 0; background-repeat: no-repeat; background-size: cover; background-attachment: fixed; }
@@ -312,10 +322,14 @@ body.inquiry-open { overflow: hidden; }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
   nav { position: absolute; top: calc(100% + 5px); right: 14px; width: min(310px, calc(100vw - 28px)); display: none; gap: 0; border: 3px solid var(--ink); box-shadow: 9px 9px 0 rgba(8,7,6,.28); }
-  nav.nav-open { display: grid; }
+  nav.nav-open { display: grid; align-items: stretch; }
   nav a { padding: 18px 14px; color: var(--ink); background: var(--orange); border-bottom: 2px solid var(--ink); text-align: center; font-size: .8rem; }
   nav a:last-child { border-bottom: 0; }
   nav a:hover, nav a:focus-visible { color: white; background: var(--ink); }
+  .nav-dropdown > summary { display: flex; justify-content: center; padding: 18px 14px; border-bottom: 2px solid var(--ink); background: var(--orange); color: var(--ink); font-size: .8rem; }
+  .nav-dropdown > summary:hover, .nav-dropdown > summary:focus-visible, .nav-dropdown[open] > summary { background: var(--ink); color: white; }
+  .nav-dropdown-menu { position: static; width: 100%; border: 0; box-shadow: none; }
+  .nav-dropdown-menu a { padding: 16px 14px 16px 28px; border-bottom: 2px solid var(--ink); background: #f78a59; }
   .hero { min-height: 720px; }
   .hero-image { background-position: 61% center; }
   .hero-shade { background: linear-gradient(0deg, rgba(8,7,6,.96) 8%, rgba(8,7,6,.62) 58%, rgba(8,7,6,.1)); }
@@ -479,6 +493,7 @@ body.inquiry-open { overflow: hidden; }
   .brand img { width: 145px; }
   nav { gap: 11px; }
   nav a { font-size: .65rem; letter-spacing: .06em; }
+  .nav-dropdown > summary { font-size: .65rem; letter-spacing: .06em; }
 }
 @media (max-width: 767px) {
   nav { max-height: calc(100dvh - 110px); overflow-y: auto; }
