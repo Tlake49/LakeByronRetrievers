@@ -123,7 +123,7 @@ export function SiteFooter() {
   );
 }
 
-export function PageHero({ eyebrow, title, copy, image, imageAlt }: { eyebrow: string; title: string; copy: string; image: string; imageAlt: string }) {
+export function PageHero({ eyebrow, title, copy, image, imageAlt, pageLabel }: { eyebrow: string; title: string; copy: string; image: string; imageAlt: string; pageLabel: string }) {
   return (
     <section className="page-hero">
       <div className="page-hero-image" role="img" aria-label={imageAlt} style={{ backgroundImage: `url("${sitePath(image)}")` }} />
@@ -133,6 +133,7 @@ export function PageHero({ eyebrow, title, copy, image, imageAlt }: { eyebrow: s
         <h1 className="reveal-delay-2" data-reveal>{title}</h1>
         <p className="reveal-delay-3" data-reveal>{copy}</p>
       </div>
+      <div className="litter-hero-side" aria-hidden="true">LBR / {pageLabel.toUpperCase()}</div>
     </section>
   );
 }

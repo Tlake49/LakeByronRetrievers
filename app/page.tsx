@@ -32,12 +32,12 @@ export default function Home() {
     <main>
       <SiteHeader />
       <section className="hero">
-        <div className="hero-image" role="img" aria-label="A trained retriever holding a pheasant in tall South Dakota grass" style={{ backgroundImage: `url("${sitePath("/images/retriever-hold.jpg")}")` }} />
+        <div className="hero-image" role="img" aria-label="Yellow retriever carrying a pheasant through South Dakota field grass" style={{ backgroundImage: `url("${sitePath("/images/litters/field-retrieve.webp")}")` }} />
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="eyebrow reveal-delay-1" data-reveal>Lake Byron, South Dakota · Bird dog country</p>
           <div className="hero-copy-grid">
-            <h1 className="hero-title">Raised, Trained,<br />and Ready for the Hunt.</h1>
+            <h1 className="hero-title">Raised, Trained,<br />and Ready for<br /><em>The Hunt.</em></h1>
             <div className="hero-support reveal-delay-3" data-reveal>
               <p className="lede">Purpose-driven Labrador retriever and hunting dog training at Lake Byron near Huron, South Dakota, led by hunting guide Jackson Lake.</p>
               <div className="hero-actions">
@@ -48,6 +48,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-stamp" aria-label="Capacity for up to 15 dogs"><strong>15</strong><span>DOG<br />CAPACITY</span></div>
+        <div className="litter-hero-side" aria-hidden="true">LBR / HOME</div>
       </section>
 
       <section className="facility-ticker" aria-label="Facility features">

@@ -19,7 +19,7 @@ export default function ContactPage() {
   return (
     <main>
       <SiteHeader />
-      <PageHero eyebrow="Let’s talk dogs" title="Contact Jackson" copy="Tell us about your dog, your hunting style and what you want to accomplish. We’ll talk through the right next step." image="/images/field-retrieve.jpg" imageAlt="Retriever working through open grass near Lake Byron" />
+      <PageHero eyebrow="Let’s talk dogs" title="Contact Jackson" copy="Tell us about your dog, your hunting style and what you want to accomplish. We’ll talk through the right next step." image="/images/field-retrieve.jpg" imageAlt="Retriever working through open grass near Lake Byron" pageLabel="Contact" />
       <section className="section contact-layout">
         <div className="contact-primary">
           <p className="kicker">Direct contact</p>

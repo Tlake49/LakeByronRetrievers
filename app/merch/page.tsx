@@ -19,6 +19,7 @@ export default function MerchPage() {
         <p className="reveal-delay-3" data-reveal>Lake Byron Retrievers T-shirts, hoodies and hats are being planned. Ordering details will appear here once the collection is ready.</p>
         <a className="button button-dark reveal-delay-4" data-reveal href={sitePath("/")}>Back to the field</a>
         <span className="shopify-note">Store opening later</span>
+        <div className="litter-hero-side" aria-hidden="true">LBR / MERCH</div>
       </section>
       <SiteFooter />
     </main>

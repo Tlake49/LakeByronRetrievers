@@ -105,7 +105,7 @@ export default function LegacySiresPage() {
   return (
     <main>
       <SiteHeader />
-      <PageHero eyebrow="Frozen semen collection" title="Legacy sires" copy="Preserving proven retriever bloodlines for the next generation of field dogs." image="/images/sires/willie.jpg" imageAlt="2008 NFC FC Two Rivers Lucky Willie in a field" />
+      <PageHero eyebrow="Frozen semen collection" title="Legacy sires" copy="Preserving proven retriever bloodlines for the next generation of field dogs." image="/images/sires/willie.jpg" imageAlt="2008 NFC FC Two Rivers Lucky Willie in a field" pageLabel="Legacy Sires" />
 
       <section className="section legacy-intro">
         <div><p className="kicker">Built to carry forward</p><h2>Proven blood, preserved.</h2></div>

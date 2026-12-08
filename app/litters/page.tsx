@@ -72,7 +72,7 @@ export default function LittersPage() {
           <p className="litter-hero-lede" data-reveal>Meet the planned pairing of <strong>Brooks × Pete</strong>—two yellow Labradors with field-minded pedigrees and documented health information.</p>
           <a className="litter-down-link" href="#the-pair" data-reveal>Meet the pair <span aria-hidden="true">↓</span></a>
         </div>
-        <div className="litter-hero-side" aria-hidden="true">01 / A NEW GENERATION</div>
+        <div className="litter-hero-side" aria-hidden="true">LBR / LITTERS</div>
       </section>
 
       <div className="litter-ribbon" aria-label="Upcoming Brooks and Pete litter">

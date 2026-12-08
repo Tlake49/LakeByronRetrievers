@@ -58,7 +58,7 @@ export default function TrainingPage() {
   return (
     <main>
       <SiteHeader />
-      <PageHero eyebrow="Four ways to start" title="Training programs" copy="Labrador and hunting dog training at Lake Byron near Huron, South Dakota—built around your dog’s age, experience and the upland or waterfowl work you want to do." image="/images/training-bird.jpg" imageAlt="Retriever accepting a pheasant during field training" />
+      <PageHero eyebrow="Four ways to start" title="Training programs" copy="Labrador and hunting dog training at Lake Byron near Huron, South Dakota—built around your dog’s age, experience and the upland or waterfowl work you want to do." image="/images/training-bird.jpg" imageAlt="Retriever accepting a pheasant during field training" pageLabel="Training" />
       <section className="section puppy-raising">
         <div>
           <p className="kicker">Starting from eight weeks</p>
