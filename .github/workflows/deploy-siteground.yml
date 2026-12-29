@@ -49,8 +49,12 @@ jobs:
       - name: Build production site
         run: pnpm build
 
-      - name: Install deployment tools
-        run: sudo apt-get update && sudo apt-get install -y rsync ffmpeg
+      - name: Check deployment tools
+        run: |
+          command -v rsync
+          if find dist/client -type f \( -iname '*.m4v' -o -iname '*.mov' -o -iname '*.mp4' -o -iname '*.webm' \) -print -quit | grep -q .; then
+            command -v ffmpeg
+          fi
 
       - name: Optimize deployment media
         run: pnpm optimize:deploy-media
