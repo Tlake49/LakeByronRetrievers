@@ -132,6 +132,44 @@ h3 { margin: 0; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans
 .footer-links { display: flex; flex-direction: column; }
 .fine-print { max-width: 300px; opacity: .65; font-size: .82rem; }
 
+.privacy-hero { position: relative; min-height: 455px; display: flex; align-items: end; overflow: hidden; background: var(--ink); color: white; }
+.privacy-hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(120deg, transparent 0 28px, rgba(255,255,255,.025) 28px 29px); pointer-events: none; }
+.privacy-hero-inner { position: relative; z-index: 1; width: min(1280px, 100%); margin: 0 auto; padding: 80px clamp(22px, 6vw, 90px) 65px; }
+.privacy-hero h1 { font-size: clamp(5rem, 10vw, 9rem); text-shadow: none; }
+.privacy-hero h1 em { color: var(--orange); font-style: normal; }
+.privacy-hero-inner > p:not(.eyebrow) { max-width: 680px; margin: 27px 0 18px; font: clamp(1rem, 1.5vw, 1.2rem)/1.6 Georgia, serif; }
+.privacy-updated { font-size: .72rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+.privacy-layout { width: min(1280px, 100%); margin: 0 auto; padding: 80px clamp(22px, 6vw, 90px) 110px; display: grid; grid-template-columns: minmax(190px, .55fr) minmax(0, 1.6fr); gap: clamp(50px, 7vw, 120px); }
+.privacy-index { position: sticky; top: 120px; height: fit-content; display: flex; flex-direction: column; align-items: stretch; gap: 0; max-height: none; overflow: visible; }
+.privacy-index .label { margin-bottom: 20px; }
+.privacy-index a { display: flex; gap: 18px; padding: 13px 0; border-top: 1px solid #bdb2a2; border-bottom: 0; background: transparent; color: var(--ink); font-size: .83rem; font-weight: 900; letter-spacing: .02em; line-height: 1.35; text-align: left; text-decoration: none; text-transform: none; }
+.privacy-index a:last-child { border-bottom: 1px solid #bdb2a2; }
+.privacy-index a:hover, .privacy-index a:focus-visible { background: transparent; color: #b73d10; }
+.privacy-index a span { color: #a74826; font-size: .68rem; letter-spacing: .1em; }
+.privacy-content { min-width: 0; }
+.privacy-intro { margin: 0 0 70px; padding: 0 0 42px; border-bottom: 4px solid var(--orange); font: clamp(1.18rem, 2vw, 1.5rem)/1.65 Georgia, serif; }
+.privacy-content section { padding: 0 0 56px; margin-bottom: 60px; border-bottom: 1px solid #bdb2a2; scroll-margin-top: 120px; }
+.privacy-content section:last-child { margin-bottom: 0; border-bottom: 0; }
+.privacy-number { margin: 0 0 15px; color: #a74826; font-size: .72rem; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
+.privacy-content h2 { margin-bottom: 28px; font-size: clamp(2.8rem, 4.5vw, 4.8rem); }
+.privacy-content section p:not(.privacy-number), .privacy-content li { max-width: 760px; font: 1.05rem/1.75 Georgia, serif; }
+.privacy-content section p:not(.privacy-number) { margin: 0 0 20px; }
+.privacy-content ul { margin: 0; padding-left: 23px; }
+.privacy-content li { padding-left: 6px; margin-bottom: 10px; }
+.privacy-content a { color: #a43d18; text-underline-offset: 4px; }
+.privacy-content code { padding: 2px 5px; background: #e5d9c5; font-size: .9em; }
+.privacy-back { display: inline-flex; gap: 18px; margin-top: 10px; font-family: Arial, sans-serif; font-size: .76rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+
+@media (max-width: 767px) {
+  .privacy-hero { min-height: 450px; }
+  .privacy-hero-inner { padding: 100px 22px 55px; }
+  .privacy-hero h1 { font-size: clamp(4rem, 16vw, 6rem); }
+  .privacy-layout { padding: 48px 22px 80px; grid-template-columns: 1fr; gap: 55px; }
+  .privacy-index { position: static; width: 100%; max-height: none; overflow: visible; border: 0; box-shadow: none; }
+  .privacy-intro { margin-bottom: 55px; }
+  .privacy-content section { padding-bottom: 40px; margin-bottom: 45px; }
+}
+
 .page-hero { min-height: 570px; position: relative; display: flex; align-items: end; overflow: hidden; background: var(--ink); }
 .page-hero-image { background-position: center 52%; filter: saturate(.65) contrast(1.1); }
 .page-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,7,6,.92), rgba(8,7,6,.25)), linear-gradient(0deg, rgba(8,7,6,.65), transparent); }

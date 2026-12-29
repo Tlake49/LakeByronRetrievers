@@ -112,6 +112,7 @@ export function SiteFooter() {
         <a href={sitePath("/litters/")}>Upcoming litter</a>
         <a href={sitePath("/about/")}>About & facility</a>
         <a href={sitePath("/contact/")}>Contact Jackson</a>
+        <a href={sitePath("/privacy/")}>Privacy policy</a>
       </div>
       <div>
         <p className="label">Lake Byron, SD</p>
