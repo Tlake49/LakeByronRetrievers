@@ -1,4 +1,4 @@
-import { copyFile, mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const outputDirectory = join(process.cwd(), "dist", "client");
@@ -12,6 +12,22 @@ if (basePath) {
 }
 
 await writeFile(join(outputDirectory, ".nojekyll"), "");
+
+// Keep the conversion helper scoped to the litters page and in its static HTML head.
+const littersHtmlPath = join(outputDirectory, "litters.html");
+const littersHtml = await readFile(littersHtmlPath, "utf8");
+const conversionScript = `<script>function gtagSendEvent(url) {
+  var navigate = function () { if (typeof url === 'string') window.location.href = url; };
+  if (typeof gtag !== 'function') { navigate(); return false; }
+  var timer = window.setTimeout(navigate, 2100);
+  gtag('event', 'ads_conversion_Request_quote_1', {
+    event_callback: function () { window.clearTimeout(timer); navigate(); },
+    event_timeout: 2000
+  });
+  return false;
+}</script>`;
+if (!littersHtml.includes("</head>")) throw new Error("Litters page is missing a head element.");
+await writeFile(littersHtmlPath, littersHtml.replace("</head>", `${conversionScript}</head>`));
 
 for (const route of routes) {
   const routeDirectory = join(outputDirectory, route);

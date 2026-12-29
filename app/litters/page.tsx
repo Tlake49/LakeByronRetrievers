@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { LitterInquiryLink } from "../components/LitterInquiryLink";
 import { sitePath } from "../sitePath";
 
 export const metadata = {
@@ -148,7 +149,7 @@ export default function LittersPage() {
         <div data-reveal><p className="kicker">Start a conversation</p><h2 id="litter-contact-title">Ask about<br />Brooks × Pete.</h2></div>
         <div className="litter-contact-actions" data-reveal>
           <p>Tell us a little about yourself, your hunting or training goals, and what you’d like to know about the upcoming litter.</p>
-          <a className="button button-dark" href={`mailto:${email}?subject=${subject}&body=${body}`}>Inquire by email <span aria-hidden="true">↗</span></a>
+          <LitterInquiryLink href={`mailto:${email}?subject=${subject}&body=${body}`} />
           <a className="litter-phone" href="tel:+16052210649">Or call (605) 221-0649 <span aria-hidden="true">↗</span></a>
         </div>
       </section>
